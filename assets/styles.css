@@ -322,7 +322,7 @@ footer{background:var(--black);color:#fff;padding:4.5rem clamp(1.5rem,4vw,3rem) 
 .center-p{margin:0 auto 0}
 
 /* ---- NAV (centered logo + buttons) ---- */
-nav#navbar{height:74px;display:flex;align-items:center;justify-content:space-between;position:fixed;background:var(--white);box-shadow:0 1px 0 var(--g200)}
+nav#navbar{height:var(--nav-h,74px);display:flex;align-items:center;justify-content:space-between;position:fixed;background:var(--white);box-shadow:0 1px 0 var(--g200)}
 nav#navbar .nav-left{display:flex;gap:0;align-items:center;list-style:none}
 nav#navbar .nav-left>li>a,nav#navbar .nav-left>li>span{font-family:'Product Sans',sans-serif;color:var(--g700);text-decoration:none;font-size:var(--fs-xs);font-weight:500;padding:.5rem .85rem;cursor:pointer;transition:color .3s;display:block}
 nav#navbar .nav-left>li>a:hover,nav#navbar .nav-left>li>span:hover{color:var(--red)}
@@ -334,7 +334,7 @@ nav .nav-actions{display:flex;gap:.7rem;align-items:center}
 .has-drop{position:relative}.has-drop:hover .dropdown{display:block}
 
 /* ---- HOME HERO ---- */
-.home-hero{position:relative;min-height:calc(100vh - var(--hdr-static,0px));padding-top:74px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;background:#0d1a2b}
+.home-hero{position:relative;min-height:calc(100vh - var(--hdr-static,0px));padding-top:var(--nav-h,74px);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;background:#0d1a2b}
 
 .home-hero-inner{position:relative;z-index:4;text-align:center;max-width:1200px;padding:clamp(3.5rem,9vh,7rem) 1.5rem 0;animation:fadeUp 1s .1s cubic-bezier(.16,1,.3,1) both}
 .hero-eyebrow2{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-family:'Product Sans',sans-serif;font-size:var(--fs-3xs);font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:.45rem 1.15rem;border-radius:100px;margin-bottom:1.5rem}
@@ -1970,4 +1970,122 @@ nav#navbar .nav-actions{flex:0 0 auto;margin-left:auto}
    so the top padding gives the same amount back */
 @media(max-height:830px){
   .home-hero-inner{padding-top:clamp(1.2rem,3.5vh,2.6rem)}
+}
+
+
+/* ============================================================
+   BEACH HEADER
+   Scott's mockup: the two actions above the links, the crest at
+   the left across both rows, and a gold-edged wave closing the
+   bar. It is taller than the old 74px, so the height is a
+   variable the home hero and the page heroes both read.
+   ============================================================ */
+:root{--nav-h:112px;--gold:#F0B22D;--sand:#F7EFE0;--red-deep2:#8E0A14}
+
+nav#navbar{height:var(--nav-h);align-items:stretch;padding:0 clamp(1rem,2.4vw,2.4rem);
+  overflow:visible;
+  background:
+    radial-gradient(60% 150% at 14% 45%,#E1121E 0%,rgba(225,18,30,0) 62%),
+    linear-gradient(180deg,#A50E18 0%,#D11320 46%,#9C0C16 100%)}
+nav#navbar.scrolled{box-shadow:0 10px 28px rgba(90,4,10,.3)}
+nav#navbar .nav-wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:22px;
+  display:block;pointer-events:none;z-index:3}
+
+nav#navbar .nav-logo{order:-1;align-self:center;flex:0 0 auto;margin:0;position:static;
+  transform:none}
+nav#navbar .nav-logo img{height:clamp(58px,6vw,78px);width:auto;display:block}
+
+nav#navbar .nav-stack{display:flex;flex-direction:column;align-items:flex-end;
+  justify-content:center;gap:.3rem;flex:1 1 auto;min-width:0;padding-bottom:8px}
+
+nav#navbar .nav-actions{order:-1;gap:.5rem;flex:0 0 auto;margin:0}
+.nav-btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--sand);
+  color:var(--red-deep2);border:1.5px solid rgba(240,178,45,.9);border-radius:12px;
+  padding:.3rem .8rem;font-size:var(--fs-3xs);font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;line-height:1.15;text-align:left;box-shadow:none}
+.nav-btn:hover{background:#fff;color:var(--red-deep2);transform:translateY(-1px);
+  box-shadow:0 6px 16px rgba(60,2,6,.34)}
+.nav-actions .nav-btn+.nav-btn{background:var(--red-deep2);color:var(--sand);
+  border-color:rgba(247,239,224,.75)}
+.nav-actions .nav-btn+.nav-btn:hover{background:#75060e;color:#fff;border-color:#fff}
+.nav-btn svg{flex:none}
+
+nav#navbar .nav-left{margin:0;gap:.1rem;flex:0 0 auto}
+nav#navbar .nav-left>li>a,nav#navbar .nav-left>li>span{color:#FFF3E2;font-weight:700;
+  letter-spacing:.07em;text-transform:uppercase;padding:.3rem .6rem;white-space:nowrap;
+  font-size:var(--fs-3xs)}
+nav#navbar .nav-left>li>a:hover,nav#navbar .nav-left>li>span:hover{color:#fff}
+#navbar .nav-left>li>a.current{color:#fff}
+#navbar .nav-left>li>a.current::after,
+#navbar .nav-left>li>a:not(.current)::after{background:var(--gold);height:3px}
+.hamburger span{background:var(--sand)}
+.dropdown{background:var(--sand);border-color:rgba(240,178,45,.5)}
+
+/* the bar is fixed, so everything under it has to clear its new height */
+.home-hero{padding-top:var(--nav-h)}
+.page-hero{padding-top:calc(var(--nav-h) + clamp(1.2rem,3vw,2.4rem))}
+
+@media(max-width:1279px){
+  nav#navbar .nav-left>li>a,nav#navbar .nav-left>li>span{padding:.3rem .42rem}
+  .nav-btn{padding:.28rem .62rem}
+}
+@media(max-width:1069px){
+  :root{--nav-h:84px}
+  nav#navbar{align-items:center;justify-content:space-between}
+  nav#navbar .nav-stack{display:none}
+  nav#navbar .nav-wave{height:16px}
+  .hamburger{display:flex}
+}
+@media(max-width:520px){
+  :root{--nav-h:74px}
+}
+/* closer to the mockup: a deeper wave, a larger crest, and the links
+   starting beside the crest rather than tucked under the buttons */
+nav#navbar .nav-wave{height:30px}
+nav#navbar .nav-logo img{height:clamp(64px,6.6vw,86px)}
+nav#navbar .nav-stack{align-items:stretch}
+nav#navbar .nav-actions{align-self:flex-end}
+nav#navbar .nav-left{align-self:flex-start;margin-left:.6rem}
+@media(max-width:1069px){nav#navbar .nav-wave{height:20px}}
+/* the wave sits over the bottom of the bar, so the crest has to be short
+   enough to clear it once the bar shrinks on a phone */
+@media(max-width:1069px){
+  nav#navbar{padding-bottom:12px}
+  nav#navbar .nav-logo img{height:50px}
+}
+@media(max-width:520px){
+  nav#navbar{padding-bottom:10px}
+  nav#navbar .nav-logo img{height:42px}
+}
+
+/* ---- header menu and the wave below it ----
+   The active underline inherited transform:scaleX(0) from the shared
+   hover rule, so it never showed. The wave's gold line was drawn with a
+   scaled stroke, which made it thin at the edges and thick in the middle. */
+nav#navbar .nav-left{gap:.15rem}
+nav#navbar .nav-left>li>a,nav#navbar .nav-left>li>span{font-size:var(--fs-2xs);
+  letter-spacing:.09em;padding:.34rem .72rem;border-radius:8px;
+  transition:color .25s ease,background .25s ease}
+nav#navbar .nav-left>li>a:hover,nav#navbar .nav-left>li>span:hover{color:#fff;
+  background:rgba(255,255,255,.12)}
+#navbar .nav-left>li>a.current{color:#fff;background:rgba(0,0,0,.16)}
+#navbar .nav-left>li>a.current::after{transform:none;background:var(--gold);height:3px;
+  border-radius:3px;left:.72rem;right:.72rem;bottom:.1rem}
+#navbar .nav-left>li>a:not(.current)::after{background:var(--gold);height:3px;
+  border-radius:3px;left:.72rem;right:.72rem;bottom:.1rem}
+nav#navbar .nav-stack{gap:.45rem;padding-bottom:14px}
+
+nav#navbar .nav-wave{height:34px}
+/* a touch of depth where the bar meets the sand */
+nav#navbar::after{content:'';position:absolute;left:0;right:0;bottom:30px;height:14px;
+  background:linear-gradient(180deg,rgba(90,4,10,0),rgba(90,4,10,.28));
+  pointer-events:none;z-index:2}
+@media(max-width:1279px){
+  nav#navbar .nav-left>li>a,nav#navbar .nav-left>li>span{padding:.32rem .5rem;letter-spacing:.07em}
+  #navbar .nav-left>li>a.current::after,
+  #navbar .nav-left>li>a:not(.current)::after{left:.5rem;right:.5rem}
+}
+@media(max-width:1069px){
+  nav#navbar .nav-wave{height:22px}
+  nav#navbar::after{bottom:18px;height:10px}
 }
