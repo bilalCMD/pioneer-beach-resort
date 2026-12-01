@@ -11,7 +11,7 @@
 
 /* Map a page slug to its HTML file. 'home' is index.html. */
 /* Bump on deploy so browsers pick up new partials instead of a cached copy. */
-const ASSET_V='20261130b';
+const ASSET_V='20261201b';
 
 function pageUrl(p){ return (p === 'home' || !p) ? '/' : '/' + p; }
 
@@ -90,6 +90,18 @@ function initHeroSlides(){
   },5600);
 }
 
+/* The availability bar hands off to CampSpot. CampSpot's own URL format
+   for pre-filled dates is not published here, so the dates are carried as
+   query parameters and ignored unless they add support for them. */
+function openBooking(f){
+  var q=[];
+  if(f.arrive.value) q.push('arrive='+encodeURIComponent(f.arrive.value));
+  if(f.depart.value) q.push('depart='+encodeURIComponent(f.depart.value));
+  if(f.guests.value) q.push('guests='+encodeURIComponent(f.guests.value));
+  var url='https://www.campspot.com/book/pioneer-beach-tx'+(q.length?'?'+q.join('&'):'');
+  window.open(url,'_blank','noopener');
+  return false;
+}
 function openPhoto(src,c){document.getElementById('lightboxImg').src=src;document.getElementById('lightboxCaption').textContent=c||'';document.getElementById('lightbox').classList.add('open')}
 function closeLightbox(e){if(e.target.id==='lightbox'||e.target.classList.contains('lightbox-close'))document.getElementById('lightbox').classList.remove('open')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lightbox').classList.remove('open')});
@@ -285,7 +297,10 @@ function initFeatureModal(){
 
 /* Startup: load shared components, then original page init. */
 document.addEventListener('DOMContentLoaded', ()=>{
-  loadComponent('site-header', 'partials/header.html?v='+ASSET_V);
+  // the design options load their own header partial
+  var hdr=document.getElementById('site-header');
+  var v=hdr&&hdr.dataset.variant;
+  loadComponent('site-header', 'partials/header'+(v?'-'+v:'')+'.html?v='+ASSET_V);
   loadComponent('site-footer', 'partials/footer.html?v='+ASSET_V);
   if(window.iconify) window.iconify(document.body); // swap emoji -> SVG in page content
   renderCalendar();
