@@ -2356,3 +2356,6 @@ body:not(.shell-a):not(.shell-b) .nav-btn span{white-space:nowrap}
     letter-spacing:.03em}
   body:not(.shell-a):not(.shell-b) nav#navbar .nav-stack{margin-left:.4rem}
 }
+
+/* the depth strip above the wave read as a black line across the bar */
+body:not(.shell-a):not(.shell-b) nav#navbar::after{display:none}
