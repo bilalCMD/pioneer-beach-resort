@@ -2247,3 +2247,32 @@ body.shell-b #page-home .hero-eyebrow2{background:var(--red);border-color:transp
 }
 .util-rate{letter-spacing:.1em;text-transform:uppercase;color:rgba(247,239,224,.85)}
 .util-rate strong{color:var(--gold)}
+
+
+/* ---- shared home page polish ----
+   Seen with the three options side by side: the testimonials heading
+   ignored the pattern the other sections follow, its slider cut the
+   last card with a hard edge, and the two season cards fell out of
+   step because one title wraps and the other does not. */
+.testi-section{background:var(--white)!important}
+.testi-section .section-desc{margin-left:auto;margin-right:auto}
+.testi-slider-wrap.is-faded::after{content:'';position:absolute;top:0;bottom:0;right:0;
+  width:clamp(40px,8vw,110px);pointer-events:none;z-index:2;
+  background:linear-gradient(90deg,rgba(255,255,255,0),var(--white) 88%)}
+.testi-card{background:var(--white);box-shadow:0 14px 34px -22px rgba(20,20,20,.3)}
+.testi-nav{margin-top:2rem}
+
+/* the cards keep step whether or not a title wraps */
+.season-card{height:100%}
+.season-grid{align-items:stretch}
+.season-body h3{font-size:var(--fs-h4);letter-spacing:.01em;min-height:2.4em;
+  display:flex;align-items:flex-end}
+.season-body p{flex:1 1 auto}
+/* option A pulls the hero content to the bottom, which is right on a desktop
+   but on a phone the block is taller than the screen, so the top of it slid
+   up behind the fixed bar */
+@media(max-width:1069px){
+  body.shell-a .home-hero{justify-content:flex-start;
+    padding-top:calc(var(--nav-h) + .9rem)}
+  body.shell-a .home-hero-inner{padding-top:0}
+}
