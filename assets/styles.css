@@ -2293,3 +2293,66 @@ body.shell-a .home-hero-rating{margin-top:1.1rem;padding:.35rem .8rem;
   background:rgba(255,255,255,.9)}
 body.shell-a .home-hero-rating img{height:21px}
 body.shell-a .bkbar{margin-top:2.2rem}
+
+/* ---- header: one row instead of two ----
+   The buttons sat alone on the top row and the links on the bottom
+   one, which left a band of empty red across the middle and pushed
+   the menu down onto the gold wave. Logo, menu and buttons now share
+   a single row, centred in the red above the wave. Scoped away from
+   the two home page options, which have their own headers. */
+body:not(.shell-a):not(.shell-b){--nav-h:96px}
+body:not(.shell-a):not(.shell-b) nav#navbar{align-items:center;padding-bottom:26px}
+body:not(.shell-a):not(.shell-b) nav#navbar .nav-logo{align-self:center}
+body:not(.shell-a):not(.shell-b) nav#navbar .nav-stack{flex-direction:row;
+  align-items:center;justify-content:flex-start;flex:1 1 auto;min-width:0;
+  gap:1rem;padding:0;margin-left:clamp(.7rem,2vw,1.8rem)}
+body:not(.shell-a):not(.shell-b) nav#navbar .nav-left{order:0;align-self:center;
+  margin:0;flex:0 1 auto}
+body:not(.shell-a):not(.shell-b) nav#navbar .nav-actions{order:1;align-self:center;
+  margin-left:auto;flex:0 0 auto}
+
+/* the active item read as a grey box on red; the gold rule alone is enough */
+body:not(.shell-a):not(.shell-b) #navbar .nav-left>li>a.current{background:transparent}
+
+/* the wave and its shadow follow the shorter bar */
+body:not(.shell-a):not(.shell-b) nav#navbar .nav-wave{height:30px}
+body:not(.shell-a):not(.shell-b) nav#navbar::after{bottom:26px}
+
+@media(max-width:1159px){
+  body:not(.shell-a):not(.shell-b) nav#navbar{padding-left:1rem;padding-right:1rem}
+  body:not(.shell-a):not(.shell-b) nav#navbar .nav-stack{margin-left:.5rem;gap:.5rem}
+  body:not(.shell-a):not(.shell-b) nav#navbar .nav-left>li>a,
+  body:not(.shell-a):not(.shell-b) nav#navbar .nav-left>li>span{padding:.3rem .4rem;
+    letter-spacing:.05em}
+  body:not(.shell-a):not(.shell-b) #navbar .nav-left>li>a.current::after,
+  body:not(.shell-a):not(.shell-b) #navbar .nav-left>li>a:not(.current)::after{left:.4rem;right:.4rem}
+  body:not(.shell-a):not(.shell-b) .nav-btn{padding:.26rem .54rem;gap:.36rem}
+}
+@media(max-width:1069px){
+  body:not(.shell-a):not(.shell-b){--nav-h:84px}
+  body:not(.shell-a):not(.shell-b) nav#navbar{padding-bottom:12px}
+  body:not(.shell-a):not(.shell-b) nav#navbar .nav-wave{height:22px}
+  body:not(.shell-a):not(.shell-b) nav#navbar::after{bottom:18px}
+}
+@media(max-width:520px){
+  body:not(.shell-a):not(.shell-b){--nav-h:74px}
+  body:not(.shell-a):not(.shell-b) nav#navbar{padding-bottom:10px}
+}
+
+/* ---- header buttons on one line ----
+   Two-line labels made the pair look cramped next to a single-row bar. */
+body:not(.shell-a):not(.shell-b) .nav-btn{line-height:1;padding:.58rem .9rem}
+body:not(.shell-a):not(.shell-b) .nav-btn span{white-space:nowrap}
+@media(max-width:1279px){
+  body:not(.shell-a):not(.shell-b) .nav-btn{padding:.55rem .72rem;gap:.4rem}
+  body:not(.shell-a):not(.shell-b) nav#navbar .nav-left>li>a,
+  body:not(.shell-a):not(.shell-b) nav#navbar .nav-left>li>span{padding:.3rem .44rem}
+}
+@media(max-width:1159px){
+  body:not(.shell-a):not(.shell-b) .nav-btn{padding:.52rem .6rem;gap:.34rem;
+    letter-spacing:.04em}
+  body:not(.shell-a):not(.shell-b) nav#navbar .nav-left>li>a,
+  body:not(.shell-a):not(.shell-b) nav#navbar .nav-left>li>span{padding:.3rem .34rem;
+    letter-spacing:.03em}
+  body:not(.shell-a):not(.shell-b) nav#navbar .nav-stack{margin-left:.4rem}
+}
