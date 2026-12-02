@@ -2276,3 +2276,20 @@ body.shell-b #page-home .hero-eyebrow2{background:var(--red);border-color:transp
     padding-top:calc(var(--nav-h) + .9rem)}
   body.shell-a .home-hero-inner{padding-top:0}
 }
+
+/* ---- option A hero, second pass ----
+   The white fade at the foot of the hero washed the photograph out and
+   took the availability bar with it; the headline ran the full width of
+   the screen; and the Good Sam pill carried more weight than it earns. */
+body.shell-a .home-hero::after{height:150px;
+  background:linear-gradient(to top,rgba(5,14,28,.55),rgba(5,14,28,0))}
+body.shell-a .home-hero-photo.is-slides::after{
+  background:
+    linear-gradient(180deg,rgba(5,14,28,.50) 0%,rgba(5,14,28,.14) 34%,rgba(5,14,28,.20) 62%,rgba(5,14,28,.58) 100%),
+    linear-gradient(90deg,rgba(5,14,28,.46) 0%,rgba(5,14,28,.10) 52%,rgba(5,14,28,0) 100%)}
+body.shell-a .home-hero-inner h1{max-width:16ch}
+body.shell-a .home-hero-sub{max-width:52ch}
+body.shell-a .home-hero-rating{margin-top:1.1rem;padding:.35rem .8rem;
+  background:rgba(255,255,255,.9)}
+body.shell-a .home-hero-rating img{height:21px}
+body.shell-a .bkbar{margin-top:2.2rem}
