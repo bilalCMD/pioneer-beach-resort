@@ -2359,3 +2359,11 @@ body:not(.shell-a):not(.shell-b) .nav-btn span{white-space:nowrap}
 
 /* the depth strip above the wave read as a black line across the bar */
 body:not(.shell-a):not(.shell-b) nav#navbar::after{display:none}
+
+/* ---- option A hero clears the bar at every height ----
+   The content was pinned to the bottom with no top padding, so on a
+   short window the headline slid up behind the floating bar. */
+body.shell-a .home-hero{padding-top:calc(var(--nav-h) + 1rem)}
+@media(max-width:1069px){
+  body.shell-a .home-hero{padding-top:calc(var(--nav-h) + .9rem)}
+}
