@@ -2367,3 +2367,23 @@ body.shell-a .home-hero{padding-top:calc(var(--nav-h) + 1rem)}
 @media(max-width:1069px){
   body.shell-a .home-hero{padding-top:calc(var(--nav-h) + .9rem)}
 }
+
+/* ---- option A: the hero lines up under the logo ----
+   The content sat in a centred 1180px column while the bar ran the
+   full width, so on a wide screen the headline started 350px to the
+   right of the crest. Both now share the bar's gutter, and the text
+   keeps a reading width of its own. */
+body.shell-a .home-hero-inner{max-width:none;width:100%;margin:0;
+  padding:0 clamp(1.1rem,3vw,3rem)}
+body.shell-a .home-hero-inner h1{max-width:15ch}
+body.shell-a .home-hero-tag{max-width:64ch}
+body.shell-a .home-hero-sub{max-width:50ch}
+body.shell-a .home-hero-actions{max-width:min(840px,96%)}
+
+/* the availability bar starts at the same gutter and stops at a usable width */
+body.shell-a .bkbar{width:min(1180px,100% - 2*clamp(1.1rem,3vw,3rem));
+  margin-left:clamp(1.1rem,3vw,3rem);margin-right:auto}
+@media(max-width:620px){
+  body.shell-a .home-hero-inner h1{max-width:none}
+  body.shell-a .bkbar{width:calc(100% - 2*clamp(1.1rem,3vw,3rem))}
+}
