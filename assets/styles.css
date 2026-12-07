@@ -2387,3 +2387,47 @@ body.shell-a .bkbar{width:min(1180px,100% - 2*clamp(1.1rem,3vw,3rem));
   body.shell-a .home-hero-inner h1{max-width:none}
   body.shell-a .bkbar{width:calc(100% - 2*clamp(1.1rem,3vw,3rem))}
 }
+
+/* ---- Scott, 6 Dec: a larger crest and FAQ in the menu ----
+   The wordmark was small against the bar, and an eighth link needs
+   the menu to step down sooner before it meets the buttons. */
+body:not(.shell-a):not(.shell-b) nav#navbar .nav-logo img{height:58px}
+body.shell-a nav#navbar .nav-logo img{height:52px}
+body.shell-b nav#navbar .nav-logo img{height:54px}
+@media(max-width:1069px){
+  body:not(.shell-a):not(.shell-b) nav#navbar .nav-logo img{height:46px}
+  body.shell-a nav#navbar .nav-logo img{height:44px}
+  body.shell-b nav#navbar .nav-logo img{height:44px}
+}
+@media(max-width:520px){
+  body:not(.shell-a):not(.shell-b) nav#navbar .nav-logo img{height:38px}
+  body.shell-a nav#navbar .nav-logo img{height:38px}
+  body.shell-b nav#navbar .nav-logo img{height:38px}
+}
+
+/* ---- room for the eighth link ----
+   With FAQ added the menu meets the buttons sooner, so each shell
+   tightens a step earlier and hands over to the hamburger while there
+   is still space between the two. */
+@media(max-width:1319px){
+  body.shell-a nav#navbar .nav-left>li>a,body.shell-a nav#navbar .nav-left>li>span,
+  body.shell-b nav#navbar .nav-left>li>a,body.shell-b nav#navbar .nav-left>li>span{
+    padding:.3rem .42rem;letter-spacing:.03em}
+  body.shell-a .nav-btn,body.shell-b .nav-btn{padding:.44rem .64rem;gap:.35rem}
+  body.shell-a nav#navbar,body.shell-b nav#navbar{gap:.7rem}
+}
+@media(max-width:1159px){
+  body.shell-a nav#navbar .nav-stack,body.shell-a nav#navbar .nav-actions,
+  body.shell-b nav#navbar .nav-stack,body.shell-b nav#navbar .nav-actions{display:none}
+  body.shell-a nav#navbar,body.shell-b nav#navbar{justify-content:space-between}
+  body.shell-a .hamburger,body.shell-b .hamburger{display:flex}
+}
+@media(max-width:1119px){
+  body:not(.shell-a):not(.shell-b){--nav-h:84px}
+  body:not(.shell-a):not(.shell-b) nav#navbar{align-items:center;justify-content:space-between;
+    padding-bottom:12px}
+  body:not(.shell-a):not(.shell-b) nav#navbar .nav-stack{display:none}
+  body:not(.shell-a):not(.shell-b) nav#navbar .nav-wave{height:22px}
+  body:not(.shell-a):not(.shell-b) nav#navbar .nav-logo img{height:46px}
+  .hamburger{display:flex}
+}
