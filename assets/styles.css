@@ -2466,3 +2466,32 @@ body.shell-b nav#navbar .nav-logo img{height:54px}
 .mtj-foot{text-align:center;margin-top:clamp(1.4rem,3vw,2rem)}
 @media(max-width:900px){.mtj-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:460px){.mtj-grid{grid-template-columns:1fr}}
+
+/* ============================================================
+   BEACH COTTAGES PAGE, Scott's 6 Dec edits
+   A look inside the cottages, and the note under what's included.
+   ============================================================ */
+.cot-shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:clamp(.6rem,1.2vw,1rem);margin-top:clamp(1.4rem,3vw,2.2rem)}
+.cot-shots .cot-shot{padding:0;border:0;background:none;cursor:zoom-in;border-radius:14px;
+  overflow:hidden;display:block;box-shadow:0 16px 36px -24px rgba(20,20,20,.55);
+  transition:transform .3s ease,box-shadow .3s ease}
+.cot-shots .cot-shot:hover{transform:translateY(-4px);box-shadow:0 24px 48px -24px rgba(20,20,20,.6)}
+.cot-shots .cot-shot:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.cot-shots img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;
+  transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.cot-shots .cot-shot:hover img{transform:scale(1.05)}
+@media(max-width:560px){.cot-shots{grid-template-columns:repeat(2,1fr)}}
+
+.cot-extra{max-width:70ch;margin:clamp(1.4rem,3vw,2rem) auto 0;text-align:center;
+  font-family:'Product Sans',sans-serif;font-size:var(--fs-sm);line-height:1.65;color:var(--g600)}
+
+/* the cottage questions sit in the page, not on a page of their own */
+#cottage-faq{scroll-margin-top:calc(var(--nav-h) + 1.5rem)}
+#page-cottages .faq-list{max-width:880px;margin-left:auto;margin-right:auto}
+
+/* a section heading that follows a block of content needs air above it;
+   on these two pages the eyebrow was sitting on the photographs */
+#page-cottages .stay-incl-head,#page-rv-sites .stay-incl-head{
+  margin-top:clamp(3rem,6vw,4.6rem)}
+#page-cottages .stay-incl-head:first-of-type{margin-top:clamp(2.4rem,5vw,3.6rem)}
