@@ -11,7 +11,7 @@
 
 /* Map a page slug to its HTML file. 'home' is index.html. */
 /* Bump on deploy so browsers pick up new partials instead of a cached copy. */
-const ASSET_V='20261207b';
+const ASSET_V='20261210a';
 
 function pageUrl(p){ return (p === 'home' || !p) ? '/' : '/' + p; }
 
@@ -237,9 +237,20 @@ function initFeatureModal(){
 
     /* Photo strip: the tile names a folder and how many shots are in it.
        Thumbnails are built here so nothing downloads until this opens. */
+    const named = (tile.getAttribute('data-photos') || '').split(',')
+                    .map(x => x.trim()).filter(Boolean);
     const folder = tile.getAttribute('data-gallery');
     const shots  = parseInt(tile.getAttribute('data-shots') || '0', 10);
-    if(folder && shots > 0){
+    if(named.length){
+      /* Amenity tiles name their files; thumbnails sit beside them. */
+      const html = named.map(f =>
+        '<button type="button" class="rfm-thumb" data-full="assets/img/am/' + f + '">' +
+          '<img src="assets/img/am/thumbs/' + f + '" alt="" loading="lazy">' +
+        '</button>').join('');
+      strip.innerHTML = '<p class="rfm-striplabel">' + named.length + ' photos</p>' +
+                        '<div class="rfm-thumbs">' + html + '</div>';
+      strip.hidden = false;
+    } else if(folder && shots > 0){
       let html = '';
       for(let i = 1; i <= shots; i++){
         const n = String(i).padStart(2, '0');

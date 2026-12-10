@@ -2495,3 +2495,92 @@ body.shell-b nav#navbar .nav-logo img{height:54px}
 #page-cottages .stay-incl-head,#page-rv-sites .stay-incl-head{
   margin-top:clamp(3rem,6vw,4.6rem)}
 #page-cottages .stay-incl-head:first-of-type{margin-top:clamp(2.4rem,5vw,3.6rem)}
+
+/* ------------------------------------------------------------------
+   AMENITIES, December rebuild
+   Scott asked for the 22 amenities to stop being one long run: four
+   categories, each with its own banner, and jump links at the top.
+   ------------------------------------------------------------------ */
+
+/* The intro picture now rotates through four photographs. Pure CSS so
+   there is nothing to initialise and nothing to break with JS off. */
+.amen-intro-slides{position:absolute;inset:0}
+.amen-intro-visual .ais-slide{position:absolute;inset:0;opacity:0;
+  animation:aisFade 24s linear infinite}
+.amen-intro-visual .ais-slide:first-child{opacity:1}
+@keyframes aisFade{
+  0%{opacity:1}23%{opacity:1}27%{opacity:0}96%{opacity:0}100%{opacity:1}}
+.amen-intro-visual:hover .ais-slide{transform:scale(1.04)}
+@media(prefers-reduced-motion:reduce){
+  .amen-intro-visual .ais-slide{animation:none;opacity:0}
+  .amen-intro-visual .ais-slide:first-child{opacity:1}
+  .amen-intro-visual:hover .ais-slide{transform:none}}
+
+/* Jump links to the four categories. */
+.amen-catnav{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;
+  margin:0 auto clamp(2.4rem,5vw,3.6rem);max-width:980px}
+.amen-catnav a{font-family:'Product Sans',sans-serif;font-weight:700;
+  font-size:var(--fs-xs);letter-spacing:.06em;text-transform:uppercase;
+  color:var(--g600);background:var(--white);border:1px solid var(--g200);
+  border-radius:999px;padding:.62rem 1.05rem;cursor:pointer;text-decoration:none;
+  transition:color .25s ease,border-color .25s ease,background .25s ease,transform .25s ease}
+.amen-catnav a:hover,.amen-catnav a:focus-visible{color:var(--red);
+  border-color:var(--red);background:#fff6f6;transform:translateY(-2px)}
+
+/* One category: banner, then its own bento grid. */
+.amen-cat{scroll-margin-top:calc(var(--nav-h) + 1.4rem);
+  margin-bottom:clamp(3rem,6vw,4.8rem)}
+.amen-cat:last-of-type{margin-bottom:0}
+.amen-cat-head{position:relative;border-radius:20px;overflow:hidden;
+  box-shadow:0 22px 54px -30px rgba(20,20,20,.55)}
+.amen-cat-head img{display:block;width:100%;height:clamp(150px,19vw,232px);
+  object-fit:cover}
+.amen-cat-head::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.34) 62%,rgba(0,0,0,.12))}
+.amen-cat-head .ach-text{position:absolute;z-index:2;left:clamp(1.2rem,3vw,2.6rem);
+  right:clamp(1.2rem,3vw,2.6rem);bottom:clamp(1.1rem,2.6vw,1.9rem)}
+.amen-cat-head .ach-count{display:inline-block;font-family:'Product Sans',sans-serif;
+  font-weight:700;font-size:var(--fs-xs);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.4rem}
+.amen-cat-head h2{font-family:'Cinzel Decorative',serif;font-weight:700;
+  font-size:clamp(1.35rem,2.6vw,2.1rem);line-height:1.15;color:#fff;margin:0;
+  text-shadow:0 2px 18px rgba(0,0,0,.4)}
+@media(max-width:560px){
+  .amen-cat-head::after{background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,.2))}}
+
+/* Grouped bullets, for the activities tile. */
+.rf-group+.rf-group{margin-top:1.3rem}
+.rf-group h5{font-family:'Product Sans',sans-serif;font-weight:700;
+  font-size:var(--fs-xs);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--red);margin:0 0 .2rem}
+
+/* Mailing address, and the links inside a pop-up. */
+.rf-daddr{display:flex;flex-direction:column;gap:.1rem;margin:1.2rem 0 0;
+  padding:.9rem 1.05rem;border-radius:12px;background:var(--sand);
+  font-family:'Product Sans',sans-serif;font-size:var(--fs-sm);color:var(--g600)}
+.rf-daddr span{font-size:var(--fs-xs);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--g500);margin-bottom:.25rem}
+.rf-daddr strong{color:var(--black);font-weight:700}
+.rf-dacts{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.1rem 0 0}
+.rf-dacts .rf-dlink{display:inline-flex;align-items:center;gap:.4rem;
+  font-family:'Product Sans',sans-serif;font-weight:700;font-size:var(--fs-xs);
+  letter-spacing:.05em;text-transform:uppercase;color:var(--red);
+  border:1px solid var(--red);border-radius:999px;padding:.5rem .95rem;
+  text-decoration:none;transition:background .25s ease,color .25s ease}
+.rf-dacts .rf-dlink:hover,.rf-dacts .rf-dlink:focus-visible{background:var(--red);color:#fff}
+
+/* The one icon tile in a category sits beside photo tiles, so it takes the
+   same two columns and the rows stay level. */
+.amen-cat .rf-icon{grid-column:span 2;justify-content:center;min-height:280px}
+@media(max-width:1000px){.amen-cat .rf-icon{min-height:250px}}
+@media(max-width:560px){.amen-cat .rf-icon{min-height:0}}
+.amen-catnav{max-width:1180px}
+
+/* display:flex beat the hidden attribute, so a tile with no photograph
+   still opened with an empty dark band at the top of the dialog. */
+.rfm-figure[hidden]{display:none}
+
+/* Every slide is absolutely positioned, so the visual has no intrinsic
+   width; with `margin:0 auto` on a grid item that collapsed it to nothing
+   on narrow screens. */
+@media(max-width:880px){.amen-intro-visual{width:100%}}
