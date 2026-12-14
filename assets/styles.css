@@ -2584,3 +2584,36 @@ body.shell-b nav#navbar .nav-logo img{height:54px}
    width; with `margin:0 auto` on a grid item that collapsed it to nothing
    on narrow screens. */
 @media(max-width:880px){.amen-intro-visual{width:100%}}
+
+/* ------------------------------------------------------------------
+   Scott, 14 December
+   ------------------------------------------------------------------ */
+
+/* He asked for the four jump links to carry the brand colour and to
+   shade rather than sit flat. */
+.amen-catnav a{color:#fff;background:linear-gradient(180deg,#E8232A 0%,#C21420 52%,#980B15 100%);
+  border:1px solid rgba(120,8,16,.45);
+  box-shadow:0 10px 22px -12px rgba(150,10,18,.75),inset 0 1px 0 rgba(255,255,255,.3)}
+.amen-catnav a:hover,.amen-catnav a:focus-visible{color:#fff;
+  background:linear-gradient(180deg,#F2383F 0%,#D01722 52%,#A80E1A 100%);
+  border-color:rgba(120,8,16,.6);
+  box-shadow:0 14px 28px -12px rgba(150,10,18,.8),inset 0 1px 0 rgba(255,255,255,.38)}
+
+/* The amenity count has come off the category banners, so the heading
+   carries the whole block on its own. */
+.amen-cat-head .ach-text{bottom:clamp(1rem,2.4vw,1.7rem)}
+
+/* "See Things to Do" inside the opening paragraph. */
+.amen-intro-link{color:var(--red);font-weight:700;text-decoration:none;
+  border-bottom:1px solid rgba(237,31,36,.35);transition:border-color .25s ease}
+.amen-intro-link:hover,.amen-intro-link:focus-visible{border-bottom-color:var(--red)}
+
+/* The closing line under "What's Included" was set smaller than the
+   tiles it summarises. */
+.cot-extra{font-size:var(--fs-md);line-height:1.7;color:var(--g700)}
+
+/* The phone number in the Cottage FAQ intro was falling back to the
+   browser's blue underline. */
+.section-desc a{color:var(--red);font-weight:700;text-decoration:none;
+  border-bottom:1px solid rgba(237,31,36,.35);transition:border-color .25s ease}
+.section-desc a:hover,.section-desc a:focus-visible{border-bottom-color:var(--red)}
