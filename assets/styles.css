@@ -2849,3 +2849,24 @@ body.shell-b nav#navbar .nav-logo img{height:54px}
   letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-top:auto;padding-top:.5rem}
 .ttd-group-body{flex:1 1 auto}
 .ttd-group-count::after{content:' \2192'}
+
+/* --- the opening block, 21 December ---
+   Centred it wrapped "COAST" onto a line of its own and left the
+   paragraphs stranded in a narrow column. Ranged left in two columns
+   it fills the measure and matches the sections below. */
+.ttd-open{max-width:none;text-align:left;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);
+  gap:clamp(1.2rem,3.2vw,3rem);align-items:start;
+  margin:0 auto clamp(2.6rem,5vw,3.8rem);padding-bottom:clamp(2rem,4vw,3rem);
+  border-bottom:1px solid var(--g200)}
+.ttd-open .section-label{justify-content:flex-start}
+.ttd-open-head{position:sticky;top:calc(var(--nav-h) + 1.4rem)}
+.ttd-open-head .section-heading{margin-bottom:0;text-wrap:balance;
+  font-size:clamp(1.7rem,3.2vw,2.65rem)}
+.ttd-open-body .section-desc{max-width:62ch;font-size:var(--fs-md);line-height:1.8;
+  margin:0 0 1.05rem;text-align:left}
+.ttd-open-body .section-desc:last-child{margin-bottom:0}
+@media(max-width:880px){
+  .ttd-open{grid-template-columns:1fr;gap:1.1rem}
+  .ttd-open-head{position:static}
+}
