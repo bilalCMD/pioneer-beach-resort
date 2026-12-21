@@ -2908,3 +2908,35 @@ body.shell-b nav#navbar .nav-logo img{height:54px}
 .amen-intro-stats{bottom:1rem;left:1rem;right:1rem;gap:.5rem}
 .amen-stat{background:rgba(12,22,34,.52);backdrop-filter:blur(10px);
   border:1px solid rgba(255,255,255,.26);padding:.6rem .45rem}
+
+/* --- Amenities: three to a row, 21 December ---
+   Two wide columns ran the page to 10,000px and left a half-empty row
+   wherever a category held an odd number. Three to a row tightens it
+   and suits the photographs better. */
+.amen-cat .rf-bento{grid-template-columns:repeat(3,1fr)}
+.amen-cat .rf-tile{grid-column:auto}
+.amen-cat .rf-photo img{height:clamp(176px,15vw,208px)}
+.amen-cat .rf-photo h4{font-size:var(--fs-lg)}
+@media(max-width:1040px){.amen-cat .rf-bento{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.amen-cat .rf-bento{grid-template-columns:1fr}}
+
+/* The icon tile is a card with no photograph, so it takes a tinted
+   panel where the photograph would be and is otherwise set the same.
+   Its tag was stretching to the full width of the tile - .rf-icon is
+   a flex column, and an inline-block child stretches by default - so
+   it read as a solid red banner. */
+.amen-cat .rf-icon{grid-column:auto;align-items:flex-start;justify-content:flex-start;
+  min-height:0;padding:0;overflow:hidden}
+.amen-cat .rf-icon .rf-ico{width:100%;height:clamp(176px,15vw,208px);margin:0;
+  background:var(--sand);border-bottom:1px solid var(--g200);flex:none}
+.amen-cat .rf-icon .rf-ico svg{width:46px;height:46px}
+.amen-cat .rf-icon .rf-tag{align-self:flex-start;margin:1.15rem 1.25rem .6rem;
+  color:var(--red);background:var(--tint)}
+.amen-cat .rf-icon h4{font-family:'Cinzel Decorative','Cinzel',serif;font-weight:400;
+  font-size:var(--fs-lg);line-height:1.2;margin:0 1.25rem .45rem}
+.amen-cat .rf-icon p{color:var(--g700);margin:0 1.25rem}
+.amen-cat .rf-icon .rf-more{margin:auto 1.25rem 1.35rem;padding-top:.8rem}
+@media(max-width:1000px){.amen-cat .rf-icon{min-height:0}}
+/* A banner is a thin strip cut from a 4:3 photograph. Centred, it took
+   a band across the middle and cropped people off at the neck. */
+.amen-cat-head img{object-position:center 34%}
