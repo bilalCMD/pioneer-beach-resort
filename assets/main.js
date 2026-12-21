@@ -11,7 +11,7 @@
 
 /* Map a page slug to its HTML file. 'home' is index.html. */
 /* Bump on deploy so browsers pick up new partials instead of a cached copy. */
-const ASSET_V='20261214a';
+const ASSET_V='20261221a';
 
 function pageUrl(p){ return (p === 'home' || !p) ? '/' : '/' + p; }
 
@@ -185,7 +185,9 @@ function initScrollFx(){
 /* Resort feature tiles open their own .rf-detail block in a dialog.
    The copy lives in the page markup, so nothing is duplicated here. */
 function initFeatureModal(){
-  const tiles = document.querySelectorAll('.rf-tile');
+  /* .ttd-group is the day-trip bubble on Things to Do: same pop-up,
+     different shape. */
+  const tiles = document.querySelectorAll('.rf-tile, .ttd-group');
   if(!tiles.length) return;
 
   let overlay = document.getElementById('rfModal');
@@ -242,10 +244,13 @@ function initFeatureModal(){
     const folder = tile.getAttribute('data-gallery');
     const shots  = parseInt(tile.getAttribute('data-shots') || '0', 10);
     if(named.length){
-      /* Amenity tiles name their files; thumbnails sit beside them. */
+      /* These tiles name their own files; thumbnails sit beside them.
+         data-photodir says which folder, so Amenities and Things to Do
+         can both use this. */
+      const dir = 'assets/img/' + (tile.getAttribute('data-photodir') || 'am') + '/';
       const html = named.map(f =>
-        '<button type="button" class="rfm-thumb" data-full="assets/img/am/' + f + '">' +
-          '<img src="assets/img/am/thumbs/' + f + '" alt="" loading="lazy">' +
+        '<button type="button" class="rfm-thumb" data-full="' + dir + f + '">' +
+          '<img src="' + dir + 'thumbs/' + f + '" alt="" loading="lazy">' +
         '</button>').join('');
       strip.innerHTML = '<p class="rfm-striplabel">' + named.length + ' photos</p>' +
                         '<div class="rfm-thumbs">' + html + '</div>';

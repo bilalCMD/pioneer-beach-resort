@@ -1,5 +1,5 @@
 
-:root{--red:#ED1F24;--red-hover:#d91a1f;--red-glow:rgba(237,31,36,.2);--tint:#FFF6F6;--white:#FFFFFF;--black:#111;--dark:#1A1A1A;--g900:#222;--g700:#555;--g500:#888;--g300:#CCC;--g200:#E5E5E5;--g100:#F5F5F5;
+:root{--red:#ED1F24;--red-hover:#d91a1f;--red-glow:rgba(237,31,36,.2);--tint:#FFF6F6;--white:#FFFFFF;--black:#111;--dark:#1A1A1A;--g900:#222;--g700:#555;--g600:#666;--g500:#888;--g300:#CCC;--g200:#E5E5E5;--g100:#F5F5F5;
   --fs-3xs:.66rem;--fs-2xs:.74rem;--fs-xs:.82rem;--fs-sm:.9rem;--fs-md:1rem;--fs-lg:1.1rem;--fs-xl:1.25rem;--fs-2xl:1.5rem;--fs-3xl:1.8rem;
   --fs-h4:clamp(.95rem,1.5vw,1.1rem);--fs-h3:clamp(1.2rem,2.1vw,1.5rem);--fs-h2:clamp(1.6rem,3.2vw,2.3rem);--fs-h1:clamp(2rem,4.4vw,3rem);--fs-display:clamp(2rem,5.4vw,3.6rem);
 }
@@ -2617,3 +2617,132 @@ body.shell-b nav#navbar .nav-logo img{height:54px}
 .section-desc a{color:var(--red);font-weight:700;text-decoration:none;
   border-bottom:1px solid rgba(237,31,36,.35);transition:border-color .25s ease}
 .section-desc a:hover,.section-desc a:focus-visible{border-bottom-color:var(--red)}
+
+/* ==================================================================
+   THINGS TO DO, Scott's rebuild
+   Eight clickable category photographs jump down to eight sections,
+   each of which opens the same pop-up the Amenities tiles use, and a
+   day-trip section grouped three ways.
+   ================================================================== */
+
+.ttd-open{max-width:860px;margin:0 auto clamp(2.4rem,5vw,3.4rem);text-align:center}
+.ttd-open .section-label{justify-content:center}
+.ttd-open .section-desc{margin-bottom:1rem}
+.ttd-open .section-desc:last-child{margin-bottom:0}
+
+/* --- the eight category photographs --- */
+.ttd-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.8rem,1.6vw,1.2rem);
+  margin-bottom:clamp(3rem,6vw,4.6rem)}
+.ttd-cat{display:flex;flex-direction:column;text-decoration:none;cursor:pointer}
+.ttd-cat-img{display:block;border-radius:16px;overflow:hidden;line-height:0;
+  box-shadow:0 16px 36px -24px rgba(20,20,20,.55);
+  transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s}
+.ttd-cat-img img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;
+  transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.ttd-cat:hover .ttd-cat-img,.ttd-cat:focus-visible .ttd-cat-img{transform:translateY(-4px);
+  box-shadow:0 22px 44px -22px rgba(20,20,20,.6)}
+.ttd-cat:hover .ttd-cat-img img{transform:scale(1.06)}
+.ttd-cat-cap{display:block;text-align:center;margin-top:.7rem;
+  font-family:'Product Sans',sans-serif;font-weight:700;font-size:var(--fs-xs);
+  letter-spacing:.05em;text-transform:uppercase;color:var(--g600);
+  transition:color .25s ease}
+.ttd-cat:hover .ttd-cat-cap,.ttd-cat:focus-visible .ttd-cat-cap{color:var(--red)}
+@media(max-width:900px){.ttd-cats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.ttd-cats{grid-template-columns:repeat(2,1fr);gap:.7rem}
+  .ttd-cat-cap{font-size:var(--fs-3xs)}}
+
+/* --- one section --- */
+.ttd-sec{scroll-margin-top:calc(var(--nav-h) + 1.4rem);
+  margin-bottom:clamp(2.8rem,5.5vw,4.4rem)}
+.ttd-sec-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:.5rem 1rem;
+  margin-bottom:clamp(1rem,2vw,1.5rem);padding-bottom:.9rem;
+  border-bottom:1px solid var(--g200)}
+.ttd-num{font-family:'Product Sans',sans-serif;font-weight:700;font-size:var(--fs-xs);
+  letter-spacing:.14em;color:var(--red)}
+.ttd-sec-head h2{font-family:'Cinzel Decorative',serif;font-weight:700;
+  font-size:clamp(1.3rem,2.4vw,1.9rem);line-height:1.15;color:var(--black);margin:0}
+.ttd-sec-head p{flex:1 1 320px;font-family:'Product Sans',sans-serif;
+  font-size:var(--fs-sm);line-height:1.6;color:var(--g500);margin:0}
+
+/* The section tile runs the full width rather than sitting in a grid. */
+.ttd-tile{min-height:clamp(260px,32vw,380px)}
+.ttd-tile .rf-photo-body{max-width:760px}
+.ttd-tile p{max-width:68ch}
+
+/* --- the tables Scott supplied --- */
+.rf-dlead{font-family:'Product Sans',sans-serif;font-size:var(--fs-sm);line-height:1.7;
+  color:var(--g600);margin:0 0 1.2rem}
+.ttd-table{width:100%;border-collapse:collapse;margin:0;
+  font-family:'Product Sans',sans-serif;font-size:var(--fs-xs)}
+.ttd-table th{text-align:left;padding:.5rem .7rem;background:var(--sand);color:var(--g600);
+  font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:var(--fs-3xs)}
+.ttd-table th:first-child{border-radius:8px 0 0 8px}
+.ttd-table th:last-child{border-radius:0 8px 8px 0}
+.ttd-table td{padding:.65rem .7rem;border-bottom:1px solid var(--g200);
+  line-height:1.5;color:var(--g600);vertical-align:top}
+.ttd-table td:first-child{color:var(--black);font-weight:700;width:46%}
+.ttd-table tr:last-child td{border-bottom:none}
+
+/* --- day trips --- */
+.ttd-regional{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(1.4rem,3vw,2.6rem);
+  align-items:center;margin-bottom:clamp(1.6rem,3vw,2.4rem)}
+.ttd-regional-img{border-radius:18px;overflow:hidden;line-height:0;
+  box-shadow:0 20px 44px -26px rgba(20,20,20,.55)}
+.ttd-regional-img img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.ttd-regional-text p{font-family:'Product Sans',sans-serif;font-size:var(--fs-sm);
+  line-height:1.7;color:var(--g600);margin:0 0 1rem}
+.ttd-regional-text p:last-child{margin-bottom:0}
+@media(max-width:820px){.ttd-regional{grid-template-columns:1fr}
+  .ttd-regional-img{max-width:520px;width:100%;margin:0 auto}}
+
+.ttd-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.8rem,1.6vw,1.2rem)}
+.ttd-group{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.35rem;text-align:center;cursor:pointer;border:0;border-radius:999px;
+  padding:1.05rem 1.3rem;color:#fff;
+  background:linear-gradient(180deg,#E8232A 0%,#C21420 52%,#980B15 100%);
+  box-shadow:0 12px 26px -14px rgba(150,10,18,.8),inset 0 1px 0 rgba(255,255,255,.3);
+  transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s}
+.ttd-group:hover,.ttd-group:focus-visible{transform:translateY(-3px);
+  box-shadow:0 18px 34px -14px rgba(150,10,18,.85),inset 0 1px 0 rgba(255,255,255,.38)}
+.ttd-group-label{font-family:'Product Sans',sans-serif;font-weight:700;font-size:var(--fs-xs);
+  letter-spacing:.05em;text-transform:uppercase;line-height:1.3}
+.ttd-group-count{font-family:'Product Sans',sans-serif;font-size:var(--fs-3xs);
+  letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+@media(max-width:700px){.ttd-groups{grid-template-columns:1fr}}
+
+/* the destinations inside a day-trip pop-up */
+.ttd-dests{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:1rem}
+.ttd-dest{display:grid;grid-template-columns:116px 1fr;gap:.9rem;align-items:start}
+.ttd-dest img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;
+  border-radius:10px}
+.ttd-dest-text h5{font-family:'Product Sans',sans-serif;font-weight:700;font-size:var(--fs-sm);
+  color:var(--black);margin:0 0 .25rem}
+.ttd-dest-text p{font-family:'Product Sans',sans-serif;font-size:var(--fs-xs);line-height:1.55;
+  color:var(--g600);margin:0 0 .35rem}
+.ttd-dest-dist,.ttd-dest-addr{display:block;font-family:'Product Sans',sans-serif;
+  font-size:var(--fs-3xs);letter-spacing:.04em;color:var(--g500)}
+.ttd-dest-dist{color:var(--red);font-weight:700;text-transform:uppercase}
+@media(max-width:480px){.ttd-dest{grid-template-columns:1fr}
+  .ttd-dest img{max-width:240px}}
+
+/* --- Scott's closing block --- */
+.ttd-cta{background:linear-gradient(180deg,#8E1018,#6D0B12);border-radius:24px;
+  padding:clamp(2.2rem,4vw,3.2rem);text-align:center;
+  margin-top:clamp(3rem,6vw,4.5rem)}
+.ttd-cta h2{font-size:var(--fs-h2);color:#fff;margin-bottom:.8rem}
+.ttd-cta h2 em{font-style:italic;font-family:'Product Sans',sans-serif;font-weight:300;
+  color:var(--gold)}
+.ttd-cta p{font-family:'Product Sans',sans-serif;font-size:var(--fs-sm);line-height:1.7;
+  color:rgba(255,255,255,.82);max-width:62ch;margin:0 auto}
+.ttd-cta .ttd-cta-tag{font-style:italic;font-weight:700;color:var(--gold);
+  font-size:var(--fs-md);margin-top:1.1rem}
+.ttd-cta-actions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;
+  margin-top:1.6rem}
+.btn-light{background:#fff;color:#8E1018;border:1px solid #fff}
+.btn-light:hover{background:var(--sand);color:#6D0B12;border-color:var(--sand)}
+
+/* The bubble carries a tag and a title so the pop-up has both; only the
+   title is shown on the bubble itself. display:inline-block was beating
+   the hidden attribute, so a tagless tile kept the previous tile's tag. */
+.ttd-group .rf-tag{display:none}
+.rfm-tag[hidden]{display:none}
