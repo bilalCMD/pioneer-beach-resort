@@ -2870,3 +2870,41 @@ body.shell-b nav#navbar .nav-logo img{height:54px}
   .ttd-open{grid-template-columns:1fr;gap:1.1rem}
   .ttd-open-head{position:static}
 }
+
+/* ============================================================
+   Amenities - redesign, 21 December
+   Every tile printed its tag, title and description in white on top
+   of the photograph, over a dark scrim. The words fought the picture
+   (a title over bright sky barely read at all) and the scrim made
+   every photograph look murky. Photo above, words on white below.
+   Scoped to .amen-cat so Things to Do keeps its own treatment.
+   ============================================================ */
+.amen-cat .rf-photo{display:flex;flex-direction:column;align-items:stretch;
+  justify-content:flex-start;min-height:0;
+  background:var(--white);border:1px solid var(--g200);
+  box-shadow:0 16px 38px -26px rgba(20,20,20,.5)}
+.amen-cat .rf-photo:hover{box-shadow:0 26px 50px -24px rgba(20,20,20,.4)}
+.amen-cat .rf-photo::after{display:none}          /* the dark scrim goes */
+.amen-cat .rf-photo img{position:relative;inset:auto;z-index:auto;flex:none;
+  width:100%;height:clamp(196px,22vw,258px);object-fit:cover}
+.amen-cat .rf-photo-body{display:flex;flex-direction:column;align-items:flex-start;
+  flex:1 1 auto;color:inherit;padding:1.15rem 1.25rem 1.35rem;max-width:none}
+.amen-cat .rf-photo .rf-tag{position:static;color:var(--red);background:var(--tint);
+  margin-bottom:.6rem}
+.amen-cat .rf-photo h4{color:var(--black);margin-bottom:.45rem}
+.amen-cat .rf-photo p{color:var(--g700);max-width:none;margin:0}
+.amen-cat .rf-photo .rf-more{color:var(--red);margin-top:auto;padding-top:.8rem}
+
+/* the category banner: shorter, and dark enough under the title that
+   the title reads on any photograph */
+.amen-cat-head img{height:clamp(124px,14.5vw,178px)}
+.amen-cat-head::after{background:linear-gradient(to top,
+  rgba(10,22,38,.88) 0%,rgba(10,22,38,.52) 48%,rgba(10,22,38,.14) 100%)}
+
+/* Cinzel Decorative's figures read as letters, so "10/10" came out
+   as "IO/IO" in the Good Sam stat. */
+.amen-stat .as-val{font-family:'Product Sans',sans-serif;font-weight:700;
+  font-size:var(--fs-lg);letter-spacing:-.01em}
+.amen-intro-stats{bottom:1rem;left:1rem;right:1rem;gap:.5rem}
+.amen-stat{background:rgba(12,22,34,.52);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.26);padding:.6rem .45rem}
