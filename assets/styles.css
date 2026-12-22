@@ -2963,3 +2963,31 @@ body.shell-b nav#navbar .nav-logo img{height:54px}
 .cab-no,.cal-month{letter-spacing:.02em}
 /* the promotion steps are set behind an id, so the override needs one too */
 #page-promotions .rsv-num{font-family:'Product Sans',sans-serif;letter-spacing:-.01em}
+
+/* ============================================================
+   Polish, 22 December
+   ============================================================ */
+
+/* The five site-type cards were plain boxes holding a faint number
+   and one line, which read as unfinished beside the cards the rest of
+   the site now uses. A red rule along the top on hover, a number that
+   sits in its own tinted chip, and room to breathe. */
+.sty-card{overflow:hidden;padding:1.5rem 1.4rem 1.45rem}
+.sty-card::before{content:'';position:absolute;left:0;top:0;height:3px;width:0;
+  background:linear-gradient(90deg,#E8232A,#980B15);
+  transition:width .45s cubic-bezier(.16,1,.3,1)}
+.sty-card:hover::before{width:100%}
+.sty-num{display:inline-flex;align-self:flex-start;align-items:center;justify-content:center;
+  min-width:2.35rem;height:2.35rem;padding:0 .5rem;margin-bottom:.95rem;
+  border-radius:10px;background:var(--tint);color:var(--red);
+  font-size:var(--fs-md);line-height:1}
+.sty-card h4{font-size:var(--fs-lg);letter-spacing:-.01em;margin-bottom:.4rem}
+.sty-card p{color:var(--g700)}
+@media(max-width:860px){.sty-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.sty-grid{grid-template-columns:1fr}}
+
+/* The four Amenities banners are the biggest pictures on that page and
+   the least sharp - 1400px shown at 1100. A shallower strip shows the
+   same photograph at a size its pixels can carry, and leaves the
+   amenity cards as the thing you look at. */
+.amen-cat-head img{height:clamp(104px,11vw,142px)}
