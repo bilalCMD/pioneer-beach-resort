@@ -2940,3 +2940,26 @@ body.shell-b nav#navbar .nav-logo img{height:54px}
 /* A banner is a thin strip cut from a 4:3 photograph. Centred, it took
    a band across the middle and cropped people off at the neck. */
 .amen-cat-head img{object-position:center 34%}
+
+/* ============================================================
+   Figures, 22 December
+   Cinzel Decorative carries old-style figures: its 1 is an I and its
+   0 is an O. The webfont has no lining set, so neither
+   font-variant-numeric:lining-nums nor 'lnum' corrects it. Anything
+   that has to be read as a number therefore takes the sans face.
+
+   It was showing: the resort telephone number as 36I-749-6248 in the
+   footer of all sixteen pages, event dates as "I NOV", the RV site
+   numbers as OI to O5, the promotion steps as I, II, III, the cabin
+   badge as "CABINS I-6" and the calendar heading as "APRIL 2O26".
+   ============================================================ */
+.footer-phone,
+.ev-d,
+.sty-num,
+.rsv-num,
+.cab-no,
+.cal-month{font-family:'Product Sans',sans-serif;font-weight:700;letter-spacing:-.01em}
+.footer-phone{letter-spacing:.01em}
+.cab-no,.cal-month{letter-spacing:.02em}
+/* the promotion steps are set behind an id, so the override needs one too */
+#page-promotions .rsv-num{font-family:'Product Sans',sans-serif;letter-spacing:-.01em}
