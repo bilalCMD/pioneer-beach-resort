@@ -2991,3 +2991,65 @@ body.shell-b nav#navbar .nav-logo img{height:54px}
    same photograph at a size its pixels can carry, and leaves the
    amenity cards as the thing you look at. */
 .amen-cat-head img{height:clamp(104px,11vw,142px)}
+
+/* ============================================================
+   Things to Do - photo highlights instead of a pop-up, 24 December
+   Every section's pop-up repeated the lead and the list already
+   printed beside it; the only thing it added was more photographs.
+   So the tile becomes a plain figure: the picture, its caption, and
+   a thumbnail row underneath. Clicking a thumbnail swaps the big
+   picture, and nothing covers the page.
+   ============================================================ */
+.ttd-figure{margin:0;background:var(--white);border:1px solid var(--g200);
+  border-radius:20px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 16px 38px -26px rgba(20,20,20,.5)}
+.ttd-split .ttd-figure{position:sticky;top:calc(var(--nav-h) + 1.2rem)}
+.ttd-split.is-flip .ttd-figure{order:2}
+.ttd-fig-img{display:block;width:100%;height:clamp(230px,30vw,392px);
+  object-fit:cover;background:var(--g200);
+  transition:opacity .25s ease}
+.ttd-figure.is-swapping .ttd-fig-img{opacity:.35}
+.ttd-fig-cap{padding:1.1rem clamp(1rem,1.8vw,1.35rem) .2rem}
+.ttd-fig-cap .rf-tag{position:static;display:inline-block;color:var(--red);
+  background:var(--tint);margin-bottom:.55rem}
+.ttd-fig-cap h4{margin:0;color:var(--black)}
+
+.ttd-strip{padding:.85rem clamp(1rem,1.8vw,1.35rem) clamp(1rem,1.8vw,1.3rem)}
+.ttd-strip-label{font-family:'Product Sans',sans-serif;font-size:var(--fs-3xs);
+  font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--g500);
+  margin:0 0 .6rem}
+/* Eight to a row. Every section but Festivals has eight photographs
+   or fewer, so they sit on the single row Scott asked for; Festivals
+   has ten and takes a short second row rather than shrinking the
+   thumbnails past the point of being readable. */
+.ttd-strip-row{display:flex;flex-wrap:wrap;gap:.5rem}
+.ttd-strip-row>.ttd-thumb{flex:0 0 calc((100% - 3.5rem)/8)}
+.ttd-thumb{padding:0;border:1px solid var(--g200);background:var(--g200);
+  border-radius:10px;overflow:hidden;cursor:pointer;line-height:0;
+  transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.ttd-thumb img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;
+  transition:opacity .2s ease}
+.ttd-thumb:hover{transform:translateY(-2px);border-color:var(--red);
+  box-shadow:0 8px 18px -12px rgba(20,20,20,.65)}
+.ttd-thumb:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.ttd-thumb.is-active{border-color:var(--red);box-shadow:0 0 0 2px var(--tint)}
+.ttd-thumb.is-active img{opacity:.78}
+
+@media(max-width:900px){
+  .ttd-split .ttd-figure{position:relative;top:auto;order:0}
+  .ttd-split.is-flip .ttd-figure{order:0}
+}
+@media(max-width:520px){
+  .ttd-strip-row{gap:.4rem}
+  .ttd-strip-row>.ttd-thumb{flex:0 0 calc((100% - 2rem)/6)}
+}
+
+/* Day trips: the small destination photographs in the pop-up now
+   swap the picture at the top of the dialog, as the Amenities
+   thumbnails do. */
+.rfm-content .ttd-dest img{cursor:pointer;
+  transition:transform .2s ease,box-shadow .2s ease}
+.rfm-content .ttd-dest img:hover{transform:translateY(-2px);
+  box-shadow:0 8px 18px -12px rgba(20,20,20,.65)}
+.rfm-content .ttd-dest img:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.rfm-content .ttd-dest img.is-showing{outline:2px solid var(--red);outline-offset:2px}

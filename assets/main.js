@@ -184,6 +184,45 @@ function initScrollFx(){
 
 /* Resort feature tiles open their own .rf-detail block in a dialog.
    The copy lives in the page markup, so nothing is duplicated here. */
+/* Things to Do prints its photographs in a row under each section
+   instead of behind a pop-up. A thumbnail swaps the big picture above
+   it; nothing opens, nothing covers the page. */
+function initPhotoStrips(){
+  const strips = document.querySelectorAll('.ttd-strip');
+  if(!strips.length) return;
+
+  strips.forEach(strip => {
+    const fig = strip.closest('.ttd-figure');
+    const main = fig && fig.querySelector('.ttd-fig-img');
+    if(!main) return;
+    const firstAlt = main.getAttribute('alt') || '';
+
+    strip.addEventListener('click', e => {
+      const btn = e.target.closest('.ttd-thumb');
+      if(!btn) return;
+      const full = btn.getAttribute('data-full');
+      if(!full || main.getAttribute('src') === full) return;
+
+      const next = new Image();
+      /* The first thumbnail is the picture the page loaded with, so it
+         keeps its written alt text; the rest have none of their own. */
+      const label = btn.getAttribute('aria-label') || '';
+      const alt = btn === strip.querySelector('.ttd-thumb')
+                    ? firstAlt : label.replace(/^Show /, '');
+      next.onload = () => {
+        main.src = full;
+        main.alt = alt;
+        fig.classList.remove('is-swapping');
+      };
+      next.onerror = () => fig.classList.remove('is-swapping');
+      fig.classList.add('is-swapping');
+      next.src = full;
+
+      strip.querySelectorAll('.ttd-thumb').forEach(t => t.classList.toggle('is-active', t === btn));
+    });
+  });
+}
+
 function initFeatureModal(){
   /* .ttd-group is the day-trip bubble on Things to Do: same pop-up,
      different shape. */
@@ -236,6 +275,16 @@ function initFeatureModal(){
     titleEl.innerHTML = h ? h.innerHTML : '';
     overlay.setAttribute('aria-label', (h ? h.textContent : 'Resort feature').trim());
     content.innerHTML = detail.innerHTML;
+
+    /* Day trips list a photograph beside each destination. Clicking one
+       shows it at the top of the dialog, the way the Amenities
+       thumbnails do. */
+    content.querySelectorAll('.ttd-dest img').forEach(im => {
+      im.setAttribute('role','button');
+      im.setAttribute('tabindex','0');
+      const name = im.closest('.ttd-dest').querySelector('h5');
+      im.setAttribute('aria-label','Show ' + (name ? name.textContent.trim() : 'this photo') + ' at full size');
+    });
 
     /* Photo strip: the tile names a folder and how many shots are in it.
        Thumbnails are built here so nothing downloads until this opens. */
@@ -294,7 +343,28 @@ function initFeatureModal(){
     });
   });
 
+  function showInFigure(src, alt){
+    figImg.src = src;
+    figImg.alt = alt || '';
+    figure.hidden = false;
+    figure.scrollIntoView({block:'nearest', behavior:'smooth'});
+  }
+
+  overlay.addEventListener('keydown', e => {
+    if(e.key !== 'Enter' && e.key !== ' ') return;
+    const dest = e.target.closest('.ttd-dest img');
+    if(!dest) return;
+    e.preventDefault();
+    dest.click();
+  });
+
   overlay.addEventListener('click', e => {
+    const dest = e.target.closest('.ttd-dest img');
+    if(dest){
+      showInFigure(dest.getAttribute('src'), dest.getAttribute('alt'));
+      content.querySelectorAll('.ttd-dest img').forEach(i => i.classList.toggle('is-showing', i === dest));
+      return;
+    }
     const thumb = e.target.closest('.rfm-thumb');
     if(thumb){
       figImg.src = thumb.getAttribute('data-full');
@@ -323,6 +393,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
   initFadeUps();
   initScrollFx();
   initFeatureModal();
+  initPhotoStrips();
   initHeroSlides();
   // The old SPA revealed the gallery when you navigated to it; with
   // separate pages we trigger it here whenever the gallery is present.
