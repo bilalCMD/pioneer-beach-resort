@@ -10,7 +10,6 @@ RewriteRule ^partials/ - [L]
 # (beach.jpg.webp). Hand that to a browser that says it takes WebP, and
 # the original to one that does not. Nothing in the markup changes, and
 # Vary: Accept keeps caches from mixing the two up.
-RewriteCond %{HTTP_ACCEPT} image/webp
 RewriteCond %{REQUEST_FILENAME}\.webp -f
 RewriteRule ^(.+)\.(jpe?g|png)$ $1.$2.webp [T=image/webp,E=WEBP:1,L]
 
@@ -50,7 +49,5 @@ RewriteRule ^(.+?)/?$ $1.html [L]
   <FilesMatch "\.(jpe?g|png|webp|gif|avif)$">
     Header set Cache-Control "public, max-age=604800, no-transform"
     Header append Vary Accept
-    Header set X-Dbg-Accept "expr=%{req:Accept}"
-    Header set X-Dbg-Webp "expr=%{reqenv:WEBP}"
   </FilesMatch>
 </IfModule>
