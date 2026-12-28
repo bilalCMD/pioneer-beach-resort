@@ -6,6 +6,14 @@ RewriteEngine On
 # partials/ is fetched by main.js at runtime; leave those requests alone.
 RewriteRule ^partials/ - [L]
 
+# Every photograph has a full-resolution .webp sitting beside it
+# (beach.jpg.webp). Hand that to a browser that says it takes WebP, and
+# the original to one that does not. Nothing in the markup changes, and
+# Vary: Accept keeps caches from mixing the two up.
+RewriteCond %{HTTP_ACCEPT} image/webp
+RewriteCond %{REQUEST_FILENAME}\.webp -f
+RewriteRule ^(.+)\.(jpe?g|png)$ $1.$2.webp [T=image/webp,E=WEBP:1,L]
+
 # Send any direct .html request to its clean URL, once, so visitors and
 # search engines settle on one address. REDIRECT_STATUS stops the rule
 # firing again on requests we have already rewritten internally.
@@ -41,5 +49,6 @@ RewriteRule ^(.+?)/?$ $1.html [L]
 <IfModule mod_headers.c>
   <FilesMatch "\.(jpe?g|png|webp|gif|avif)$">
     Header set Cache-Control "public, max-age=604800, no-transform"
+    Header append Vary Accept
   </FilesMatch>
 </IfModule>
