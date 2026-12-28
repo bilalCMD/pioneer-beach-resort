@@ -60,6 +60,6 @@ RewriteRule ^(.+?)/?$ $1.html [L]
 <IfModule mod_headers.c>
   <FilesMatch "\.(jpe?g|png|webp|gif|avif)$">
     Header set Cache-Control "public, max-age=604800, no-transform"
-    Header append Vary Accept
+    Header append Vary User-Agent
   </FilesMatch>
 </IfModule>
