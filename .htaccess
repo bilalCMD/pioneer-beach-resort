@@ -50,5 +50,7 @@ RewriteRule ^(.+?)/?$ $1.html [L]
   <FilesMatch "\.(jpe?g|png|webp|gif|avif)$">
     Header set Cache-Control "public, max-age=604800, no-transform"
     Header append Vary Accept
+    Header set X-Dbg-Accept "expr=%{req:Accept}"
+    Header set X-Dbg-Webp "expr=%{reqenv:WEBP}"
   </FilesMatch>
 </IfModule>
