@@ -7,11 +7,23 @@ RewriteEngine On
 RewriteRule ^partials/ - [L]
 
 # Every photograph has a full-resolution .webp sitting beside it
-# (beach.jpg.webp). Hand that to a browser that says it takes WebP, and
-# the original to one that does not. Nothing in the markup changes, and
-# Vary: Accept keeps caches from mixing the two up.
+# (beach.jpg.webp), a third smaller than the original at the same size.
+# We would rather pick by the browser's Accept header, but the CDN does
+# not pass it through to us, so we go by User-Agent instead and name the
+# only engines that cannot read WebP: Internet Explorer, and Safari
+# before 14. Everything else, which is all of the current web, gets the
+# smaller file. Nothing in the markup changes either way.
+RewriteCond %{HTTP_USER_AGENT} "MSIE |Trident/" [NC]
+RewriteRule ^ - [E=NOWEBP:1]
+
+RewriteCond %{HTTP_USER_AGENT} "Safari" [NC]
+RewriteCond %{HTTP_USER_AGENT} "!(Chrome|Chromium|Edg/|Android)" [NC]
+RewriteCond %{HTTP_USER_AGENT} "Version/([0-9]|1[0-3])\." [NC]
+RewriteRule ^ - [E=NOWEBP:1]
+
+RewriteCond %{ENV:NOWEBP} !=1
 RewriteCond %{REQUEST_FILENAME}\.webp -f
-RewriteRule ^(.+)\.(jpe?g|png)$ $1.$2.webp [T=image/webp,E=WEBP:1,L]
+RewriteRule ^(.+)\.(jpe?g|png)$ $1.$2.webp [T=image/webp,L]
 
 # Send any direct .html request to its clean URL, once, so visitors and
 # search engines settle on one address. REDIRECT_STATUS stops the rule
