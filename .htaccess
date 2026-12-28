@@ -32,3 +32,14 @@ RewriteRule ^(.+?)/?$ $1.html [L]
 <FilesMatch "^(events-config\.php)$">
   Require all denied
 </FilesMatch>
+
+# Hostinger's CDN re-encodes every image to WebP and caps it at 1600px
+# wide, so the 2400px park map and the 1800px home slides never reach the
+# browser at their own resolution. no-transform is the HTTP directive that
+# forbids an intermediary from altering the payload: the CDN may still
+# cache the file, it just has to serve our bytes rather than its own.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(jpe?g|png|webp|gif|avif)$">
+    Header set Cache-Control "public, max-age=604800, no-transform"
+  </FilesMatch>
+</IfModule>
