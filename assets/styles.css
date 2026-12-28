@@ -3157,3 +3157,21 @@ body.shell-b nav#navbar .nav-logo img{height:54px}
 }
 /* the band heading broke after "AT", leaving PIONEER alone on its line */
 .bc-band-txt h2{max-width:22ch;margin-left:auto;margin-right:auto;text-wrap:balance}
+
+/* The centring rule was written for the cottage page only, so the FAQ
+   page kept the bare 780px column pinned to the left with half the
+   page empty beside it. Its own list gets the same treatment, a little
+   wider, and questions large enough to scan. */
+#page-faqs .faq-list{max-width:920px;margin-left:auto;margin-right:auto}
+#page-faqs .faq-q{font-size:var(--fs-md);padding:1.25rem 1.5rem}
+#page-faqs .faq-a{font-size:var(--fs-sm)}
+#page-faqs .faq-a-inner{padding:0 1.5rem 1.35rem}
+
+/* The repeating-activity rows are laid out with align-items:start, so
+   the day chip, the words and the photograph all hung from the top and
+   left a band of dead space along the bottom of every card. They line
+   up on their centres instead, and the day chip picks up the tint the
+   rest of the site uses for a label rather than reading as a grey box. */
+#evActivities .ev-card{align-items:center}
+#evActivities .ev-date.repeat{background:var(--tint);border-color:rgba(237,31,36,.16);
+  color:var(--red);font-weight:700}
